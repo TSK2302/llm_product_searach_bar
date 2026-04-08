@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+torch
+torchvision
+pillow
+qdrant-client
+open_clip_torch
+pandas
+python-multipart
+sentence-transformers

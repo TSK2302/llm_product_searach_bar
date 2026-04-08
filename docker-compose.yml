@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  qdrant:
+    image: qdrant/qdrant
+    ports:
+      - "6333:6333"
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      - qdrant
+    volumes:
+      - ./data:/data
+
+  embed:
+    build:
+      context: .
+      dockerfile: docker/embedding.Dockerfile
+    depends_on:
+      - qdrant
+    volumes:
+      - ./data:/data
